@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>千川脚本预审助手</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="header-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 12l2 2 4-4"/>
+          <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/>
+        </svg>
+      </div>
+      <h1>千川脚本预审助手</h1>
+      <p class="header-subtitle">提交口播脚本，AI 智能审核风险点</p>
+    </header>
+
+    <!-- 输入区域 -->
+    <section id="input-section" class="section-card">
+      <div class="form-group">
+        <label for="industry">行业选择</label>
+        <div class="select-wrapper">
+          <select id="industry">
+            <option value="美妆">美妆</option>
+            <option value="食品">食品</option>
+            <option value="服饰">服饰</option>
+            <option value="其他">其他</option>
+          </select>
+          <svg class="select-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="script">脚本内容</label>
+        <textarea id="script" placeholder="请在此粘贴口播脚本文案..." rows="8"></textarea>
+        <span class="char-count"><span id="char-count">0</span> 字</span>
+      </div>
+
+      <button id="submit-btn" class="btn-primary" onclick="startAudit()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 12l2 2 4-4"/>
+          <circle cx="12" cy="12" r="10"/>
+        </svg>
+        开始预审
+      </button>
+    </section>
+
+    <!-- 加载状态 -->
+    <div id="loading" class="loading-state" style="display:none;">
+      <div class="spinner"></div>
+      <p>AI 正在审核中，请稍候...</p>
+    </div>
+
+    <!-- 结果区域 -->
+    <section id="result-section" class="section-card" style="display:none;">
+      <div id="result-header" class="result-header">
+        <h2>审核结果</h2>
+        <div id="risk-badge" class="risk-badge"></div>
+      </div>
+      <div id="result-body"></div>
+      <button class="btn-secondary" onclick="resetPage()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+        继续审核
+      </button>
+    </section>
+
+    <!-- 错误提示 -->
+    <div id="error-toast" class="error-toast" style="display:none;"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

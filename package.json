@@ -1,0 +1,13 @@
+{
+  "name": "qianchuan-audit",
+  "version": "1.0.0",
+  "description": "千川脚本预审助手 - 移动端H5工具",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "pm2": "^7.0.3"
+  }
+}
