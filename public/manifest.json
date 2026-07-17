@@ -1,0 +1,12 @@
+{
+  "name": "千川脚本预审助手",
+  "short_name": "预审助手",
+  "description": "AI 智能审核口播脚本合规风险",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
